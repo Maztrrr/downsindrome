@@ -135,28 +135,47 @@ html, body {
   transform: none !important;
 }
 
-/* 16:9 Video Preview Player */
+/* 16:9 Video Preview Player (uses padding-top 56.25% so it works on AE 2020+ / Chromium 61+ too) */
 .preview-container {
-  position: relative;
+  position: relative !important;
   width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9 !important;
+  height: 0 !important;
+  padding-top: 56.25% !important;
+  min-height: 0 !important;
   border-radius: 16px !important;
   background: linear-gradient(145deg, #1b1f2d, #13161f) !important;
   border: 1px solid rgba(255, 255, 255, 0.05) !important;
   box-shadow:
     inset 6px 6px 14px var(--neu-shadow-dark),
     inset -5px -5px 12px var(--neu-shadow-light) !important;
-  overflow: hidden;
+  overflow: hidden !important;
+  display: block !important;
 }
 
 .preview-aurora {
+  position: absolute !important;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.38) 0%, rgba(109, 40, 217, 0.12) 55%, transparent 80%) !important;
 }
 
+.preview-media-image {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  z-index: 1;
+}
+
 .preview-video-element {
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
   width: 100%;
   height: 100%;
   border: 0;
@@ -166,6 +185,11 @@ html, body {
 }
 
 .preview-play-btn {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin-top: -28px !important;
+  margin-left: -28px !important;
   width: 56px !important;
   height: 56px !important;
   border-radius: 50% !important;
@@ -176,7 +200,6 @@ html, body {
     -4px -4px 10px rgba(167, 139, 250, 0.2) !important;
   color: #ffffff !important;
   transform: none !important;
-  transition: filter 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 .preview-play-btn:hover,
@@ -443,7 +466,7 @@ html, body {
 
 .progress-card .progress-percent {
   position: absolute !important;
-  inset: 0 !important;
+  top: 0; right: 0; bottom: 0; left: 0;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -478,7 +501,40 @@ html, body {
   border-color: rgba(248, 113, 113, 0.45) !important;
 }
 
-.success-card,
+.success-card {
+  position: fixed !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 12px !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: 95 !important;
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  background: #1b202c !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+  color: #d1fae5 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.65),
+    4px 4px 10px var(--neu-shadow-dark) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.success-card.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.success-card.fading {
+  opacity: 0 !important;
+  transition: opacity 0.25s ease !important;
+}
+
 .error-banner {
   position: fixed !important;
   top: 50% !important;
@@ -553,6 +609,25 @@ html, body {
   transform: none !important;
 }
 
+/* Allow smooth 0.7s fade-out ONLY on the bottom import toast */
+.success-card.fading {
+  opacity: 0 !important;
+  transition: opacity 0.25s ease !important;
+}
+
+/* Flex gap fallback for AE 2020-2021 (Chromium 61-74) */
+@supports not (inset: 0) {
+  .glass-panel > * + * {
+    margin-top: 12px !important;
+  }
+  .controls-bar > * + * {
+    margin-left: 8px !important;
+  }
+  .controls-left > * + * {
+    margin-left: 6px !important;
+  }
+}
+
 .progress-bar-track {
   background: var(--neu-surface-inset) !important;
   box-shadow:
@@ -577,11 +652,44 @@ html, body {
   color: #ffffff !important;
 }
 
-/* Settings Modal */
+/* Settings Modal (Flex-stretching to window size, AE 2020+ compatible) */
+.glass-modal-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  padding: 12px !important;
+  display: none !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+
+.glass-modal-backdrop.open {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.slider {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+}
+
 .glass-modal {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  overflow-y: auto !important;
   background: var(--neu-surface) !important;
   backdrop-filter: none !important;
-  border-radius: 20px !important;
+  border-radius: 18px !important;
   border: 1px solid rgba(255, 255, 255, 0.05) !important;
   box-shadow:
     16px 16px 32px #07080c,

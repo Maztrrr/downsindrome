@@ -129,6 +129,29 @@
         console.warn('oEmbed notice:', err);
       }
 
+      // Fetch thumbnail via Node.js as data URI so older AE (Chromium 61) never fails on modern TLS certs
+      if (thumbnail) {
+        try {
+          const https = typeof require === 'function' ? require('https') : (window.require && window.require('https'));
+          if (https) {
+            const dataUri = await new Promise((resolve) => {
+              const req = https.get(thumbnail, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
+                if (res.statusCode !== 200) { res.resume(); return resolve(null); }
+                const chunks = [];
+                res.on('data', (c) => chunks.push(c));
+                res.on('end', () => {
+                  const mime = res.headers['content-type'] || 'image/jpeg';
+                  resolve(`data:${mime};base64,${Buffer.concat(chunks).toString('base64')}`);
+                });
+              });
+              req.on('error', () => resolve(null));
+              req.setTimeout(6000, () => { req.destroy(); resolve(null); });
+            });
+            if (dataUri) thumbnail = dataUri;
+          }
+        } catch (_) {}
+      }
+
       return {
         platform: 'youtube',
         id: videoId,
@@ -718,14 +741,18 @@
     if (node && bins) {
       const { cp, path, fs } = node;
 
-      // Ensure download directory exists
+      // Ensure download directory exists (compatible with Node 8.6 in AE 2020+ as well as modern Node)
+      const ensureDir = (dirPath) => {
+        if (!dirPath || fs.existsSync(dirPath)) return;
+        const parent = path.dirname(dirPath);
+        if (parent && parent !== dirPath) ensureDir(parent);
+        try { fs.mkdirSync(dirPath); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+      };
       try {
-        if (!fs.existsSync(downloadDir)) {
-          fs.mkdirSync(downloadDir, { recursive: true });
-        }
+        ensureDir(downloadDir);
       } catch (err) {
         downloadDir = path.join(node.os.homedir(), 'Videos', 'DownSindrome');
-        if (!fs.existsSync(downloadDir)) fs.mkdirSync(downloadDir, { recursive: true });
+        ensureDir(downloadDir);
       }
 
       // ==========================================
@@ -918,18 +945,25 @@
 
       // ---- MP4 MODE: single yt-dlp call (merges bestvideo + bestaudio natively) + FFmpeg H.264 encode ----
       let heightCap = '2160';
-      if (quality.includes('1440') || quality.includes('2K'))       heightCap = '1440';
+      if (quality.includes('2160') || quality.includes('4K'))        heightCap = '2160';
+      else if (quality.includes('1440') || quality.includes('2K'))   heightCap = '1440';
       else if (quality.includes('1080'))                             heightCap = '1080';
       else if (quality.includes('720'))                              heightCap = '720';
       else if (quality.includes('480'))                              heightCap = '480';
       else if (quality.includes('360'))                              heightCap = '360';
+      else if (quality.includes('240'))                              heightCap = '240';
+      else if (quality.includes('144'))                              heightCap = '144';
 
       // --- STAGE 1: Download video + audio together in ONE call ---
       updateState({ status: 'downloading', progress: { stage: '1/3: Downloading video + audio...', percent: 5, speed: 'Connecting...', eta: '--:--' } });
       const rawTemplate = path.join(downloadDir, `raw_${timestamp}.%(ext)s`);
       const dlArgs = ['--no-playlist', '--newline'];
       if (fs.existsSync(bins.ffmpegPath)) dlArgs.push('--ffmpeg-location', bins.binDir);
-      dlArgs.push('-f', `bestvideo[vcodec^=avc1][height<=${heightCap}]+bestaudio[acodec^=mp4a]/bestvideo[height<=${heightCap}]+bestaudio/best[height<=${heightCap}]/best`);
+      // YouTube does not serve H.264 (avc1) above 1080p; only prefer avc1 at <=1080p so 2K/4K fetch true 1440p/2160p
+      const formatSelector = Number(heightCap) > 1080
+        ? `bestvideo[height<=${heightCap}]+bestaudio/best[height<=${heightCap}]/best`
+        : `bestvideo[vcodec^=avc1][height<=${heightCap}]+bestaudio[acodec^=mp4a]/bestvideo[height<=${heightCap}]+bestaudio/best[height<=${heightCap}]/best`;
+      dlArgs.push('-f', formatSelector);
       dlArgs.push('-o', rawTemplate, url);
 
       let rawFile = '';
@@ -1378,18 +1412,37 @@
       });
     });
 
-    // AE Import Re-click
-    successImportAeBtn.addEventListener('click', async () => {
-      if (state.lastDownload && state.lastDownload.filePath) {
-        await importToAfterEffects(state.lastDownload.filePath);
-        successImportAeBtn.textContent = '✓ Imported to AE';
-        successImportAeBtn.disabled = true;
-      }
-    });
+    // AE Import Re-click (optional if button exists)
+    if (successImportAeBtn) {
+      successImportAeBtn.addEventListener('click', async () => {
+        if (state.lastDownload && state.lastDownload.filePath) {
+          await importToAfterEffects(state.lastDownload.filePath);
+          successImportAeBtn.textContent = '✓ Imported to AE';
+          successImportAeBtn.disabled = true;
+        }
+      });
+    }
 
-    successDismissBtn.addEventListener('click', () => {
-      updateState({ status: state.mediaInfo ? 'ready' : 'idle' });
-    });
+    if (successDismissBtn) {
+      successDismissBtn.addEventListener('click', () => {
+        updateState({ status: state.mediaInfo ? 'ready' : 'idle' });
+      });
+    }
+
+    const creatorLink = document.getElementById('creator-link');
+    if (creatorLink) {
+      creatorLink.addEventListener('click', (e) => {
+        const url = 'https://www.youtube.com/@maztrae';
+        if (typeof window !== 'undefined' && window.CSInterface) {
+          e.preventDefault();
+          try {
+            new window.CSInterface().openURLInDefaultBrowser(url);
+          } catch (_) {
+            window.open(url, '_blank');
+          }
+        }
+      });
+    }
 
     errorRetryBtn.addEventListener('click', () => {
       updateState({ status: 'idle', errorMessage: '' });
@@ -1657,19 +1710,27 @@
         progressEta.textContent = `ETA ${s.progress.eta}`;
       } else if (s.status === 'complete') {
         progressCard.classList.remove('active');
-        successCard.classList.add('active');
         errorBanner.classList.remove('active');
+        successCard.classList.remove('fading');
+        successCard.classList.add('active');
 
-        if (s.lastDownload) {
-          successFilename.textContent = s.lastDownload.fileName;
-          if (s.lastDownload.imported) {
-            successImportAeBtn.textContent = '✓ Imported to AE';
-            successImportAeBtn.disabled = true;
-          } else {
-            successImportAeBtn.textContent = 'Import into AE';
-            successImportAeBtn.disabled = false;
-          }
+        if (s.lastDownload && successFilename) {
+          successFilename.textContent = s.lastDownload.imported
+            ? `${s.lastDownload.fileName} imported to timeline`
+            : `${s.lastDownload.fileName} downloaded`;
         }
+
+        if (window._dsToastTimer) clearTimeout(window._dsToastTimer);
+        if (window._dsToastFadeTimer) clearTimeout(window._dsToastFadeTimer);
+        window._dsToastTimer = setTimeout(() => {
+          successCard.classList.add('fading');
+          window._dsToastFadeTimer = setTimeout(() => {
+            successCard.classList.remove('active', 'fading');
+            if (state.status === 'complete') {
+              updateState({ status: state.mediaInfo ? 'ready' : 'idle' });
+            }
+          }, 260);
+        }, 700);
       } else if (s.status === 'error') {
         progressCard.classList.remove('active');
         successCard.classList.remove('active');

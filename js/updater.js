@@ -23,10 +23,17 @@ function loadCache(cachePath) {
   }
 }
 
+function mkdirpSync(dirPath) {
+  if (!dirPath || fs.existsSync(dirPath)) return;
+  var parent = path.dirname(dirPath);
+  if (parent && parent !== dirPath) mkdirpSync(parent);
+  try { fs.mkdirSync(dirPath); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+}
+
 function saveCache(cachePath, data) {
   if (!cachePath) return;
   try {
-    fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+    mkdirpSync(path.dirname(cachePath));
     fs.writeFileSync(cachePath, JSON.stringify(data, null, 2), 'utf8');
   } catch (_) {}
 }
@@ -214,7 +221,7 @@ function downloadFile(url, destPath, onProgress) {
       var downloadedBytes = 0;
 
       // Ensure directory exists
-      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      mkdirpSync(path.dirname(destPath));
 
       var fileStream = fs.createWriteStream(destPath);
 
@@ -314,7 +321,7 @@ function replaceBinary(sourceTempPath, targetPath) {
   }
 
   var targetDir = path.dirname(targetPath);
-  fs.mkdirSync(targetDir, { recursive: true });
+  mkdirpSync(targetDir);
 
   var backupPath = path.join(targetDir, path.basename(targetPath) + '.old.' + Date.now() + '.' + crypto.randomBytes(4).toString('hex'));
 
