@@ -1,0 +1,130 @@
+/* Animations and Responsive Styles for DownSindrome */
+
+@keyframes sparkle-pulse {
+  0% {
+    transform: translateY(-4px) rotate(8deg) scale(0.95);
+    filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.7));
+  }
+  100% {
+    transform: translateY(-4px) rotate(16deg) scale(1.18);
+    filter: drop-shadow(0 0 14px rgba(196, 181, 253, 1));
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Shimmer on button */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 60%
+  );
+  transform: rotate(25deg);
+  animation: shimmer-swipe 4s infinite linear;
+}
+
+@keyframes shimmer-swipe {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+/* Responsive Panel Adaptation (AE panel widths 300px - 500px as per spec Section 41) */
+@media (max-width: 420px) {
+  .glass-panel {
+    width: 100%;
+    padding: 18px 14px 20px 14px;
+    gap: 13px;
+    border-radius: 22px;
+  }
+
+  .brand-title {
+    font-size: 24px;
+  }
+
+  .preview-container {
+    height: 175px;
+  }
+
+  .controls-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .platform-row {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .glass-panel {
+    padding: 14px 10px 16px 10px;
+    gap: 10px;
+    border-radius: 18px;
+  }
+
+  .brand-title {
+    font-size: 21px;
+  }
+
+  .preview-container {
+    height: 155px;
+  }
+
+  .preview-play-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .preview-play-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .glass-input-wrapper {
+    height: 42px;
+  }
+
+  .glass-select-trigger, .glass-segmented-toggle, .platform-card {
+    height: 38px;
+    font-size: 13px;
+  }
+}

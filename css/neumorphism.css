@@ -1,0 +1,607 @@
+/* DownSindrome Dark-Mode Neumorphism Theme */
+
+:root {
+  --neu-bg: #141720;
+  --neu-surface: #181c26;
+  --neu-surface-inset: #13161f;
+  --neu-shadow-dark: #0a0c11;
+  --neu-shadow-light: #242a3a;
+  --neu-accent: #7c3aed;
+  --neu-accent-hi: #8b5cf6;
+  --neu-text: #f1f5f9;
+  --neu-muted: #94a3b8;
+}
+
+html, body {
+  background: radial-gradient(circle at 18% 12%, #1d2232 0%, #141720 60%, #10121a 100%) !important;
+  color: var(--neu-text) !important;
+}
+
+.panel-container {
+  padding: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 100vh;
+}
+
+.glass-panel,
+.glass-panel:hover {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 14px !important;
+}
+
+.glass-panel::before,
+.glass-panel::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (max-width: 420px) {
+  .glass-panel {
+    border-radius: 0 !important;
+    padding: 14px 16px !important;
+    gap: 14px !important;
+  }
+}
+
+.panel-header {
+  margin-bottom: 0 !important;
+}
+
+/* Settings Gear Button */
+.glass-icon-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background: var(--neu-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  color: var(--neu-text) !important;
+  box-shadow:
+    5px 5px 10px var(--neu-shadow-dark),
+    -4px -4px 9px var(--neu-shadow-light) !important;
+  transition: box-shadow 0.15s ease, transform 0.12s ease !important;
+}
+
+.glass-icon-btn:hover {
+  color: #c4b5fd !important;
+  transform: none !important;
+}
+
+.glass-icon-btn:hover svg {
+  transform: none !important;
+}
+
+.glass-icon-btn:active {
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light) !important;
+  transform: none !important;
+}
+
+/* URL Input Bar (Recessed Neumorphic Well + Purple Submit) */
+.glass-input-wrapper {
+  background: var(--neu-surface-inset) !important;
+  border-radius: 15px !important;
+  padding: 5px 6px 5px 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  box-shadow:
+    inset 5px 5px 11px var(--neu-shadow-dark),
+    inset -4px -4px 9px var(--neu-shadow-light) !important;
+}
+
+.glass-input-field {
+  color: var(--neu-text) !important;
+  font-size: 13.5px !important;
+}
+
+.glass-input-field::placeholder {
+  color: #64748b !important;
+}
+
+.input-submit-btn {
+  width: 38px !important;
+  height: 36px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, var(--neu-accent-hi), var(--neu-accent)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  box-shadow:
+    4px 4px 10px var(--neu-shadow-dark),
+    -2px -2px 6px rgba(139, 92, 246, 0.25) !important;
+}
+
+.input-submit-btn:hover {
+  filter: brightness(1.08);
+  transform: none !important;
+}
+
+.input-submit-btn:hover svg {
+  transform: none !important;
+}
+
+.input-submit-btn:active {
+  box-shadow:
+    inset 3px 3px 7px #4c1d95,
+    inset -2px -2px 5px #a78bfa !important;
+  transform: none !important;
+}
+
+/* 16:9 Video Preview Player */
+.preview-container {
+  position: relative;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #1b1f2d, #13161f) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow:
+    inset 6px 6px 14px var(--neu-shadow-dark),
+    inset -5px -5px 12px var(--neu-shadow-light) !important;
+  overflow: hidden;
+}
+
+.preview-aurora {
+  background: radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.38) 0%, rgba(109, 40, 217, 0.12) 55%, transparent 80%) !important;
+}
+
+.preview-video-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: none;
+  z-index: 4;
+  background: #0d0f14;
+}
+
+.preview-play-btn {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.92), rgba(109, 40, 217, 0.95)) !important;
+  border: 2px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow:
+    6px 6px 14px rgba(0, 0, 0, 0.55),
+    -4px -4px 10px rgba(167, 139, 250, 0.2) !important;
+  color: #ffffff !important;
+  transform: none !important;
+  transition: filter 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.preview-play-btn:hover,
+.preview-play-btn:active,
+.preview-container:hover .preview-play-btn {
+  transform: none !important;
+  filter: brightness(1.08);
+}
+
+.preview-meta-badge {
+  background: rgba(16, 19, 28, 0.85) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Bottom Controls Row (Format/Quality | Platforms | Download) */
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.controls-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.glass-select-container {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.glass-select-trigger {
+  width: 100%;
+  height: 40px !important;
+  padding: 0 10px !important;
+  border-radius: 12px !important;
+  background: var(--neu-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  color: var(--neu-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow:
+    5px 5px 10px var(--neu-shadow-dark),
+    -4px -4px 9px var(--neu-shadow-light) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  transition: box-shadow 0.15s ease, color 0.15s ease !important;
+}
+
+.glass-select-trigger:hover,
+.glass-select-trigger:active {
+  transform: none !important;
+}
+
+.glass-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-dropdown-menu {
+  background: #1a1e29 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    10px 10px 22px var(--neu-shadow-dark),
+    -6px -6px 16px var(--neu-shadow-light) !important;
+}
+
+.glass-segmented-toggle {
+  display: flex;
+  align-items: center;
+  padding: 3px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  background: var(--neu-surface-inset) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light) !important;
+  flex-shrink: 0;
+}
+
+.segment-btn {
+  height: 32px !important;
+  padding: 0 9px !important;
+  border-radius: 9px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--neu-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.segment-btn:hover,
+.segment-btn:active {
+  transform: none !important;
+}
+
+.segment-btn.active {
+  background: var(--neu-surface) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.04) !important;
+  box-shadow:
+    3px 3px 6px var(--neu-shadow-dark),
+    -2px -2px 5px var(--neu-shadow-light) !important;
+}
+
+.controls-divider {
+  width: 1.5px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Platform Selector Pill */
+.platform-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--neu-surface-inset);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light);
+  flex-shrink: 0;
+}
+
+.platform-card {
+  width: 34px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.55;
+  transition: background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.platform-card:hover,
+.platform-card:active {
+  transform: none !important;
+}
+
+.platform-card svg {
+  width: 20px !important;
+  height: 16px !important;
+}
+
+.platform-card.active {
+  opacity: 1 !important;
+  background: var(--neu-surface) !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  box-shadow:
+    3px 3px 7px var(--neu-shadow-dark),
+    -2px -2px 6px var(--neu-shadow-light) !important;
+}
+
+/* Purple Download Button (Always accessible in bottom row) */
+.action-download-btn {
+  width: 42px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, var(--neu-accent-hi), var(--neu-accent)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+  box-shadow:
+    5px 5px 12px var(--neu-shadow-dark),
+    -3px -3px 8px rgba(139, 92, 246, 0.25) !important;
+  transition: opacity 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.action-download-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.action-download-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: none !important;
+}
+
+.action-download-btn:active:not(:disabled) {
+  transform: none !important;
+  box-shadow:
+    inset 3px 3px 7px #4c1d95,
+    inset -2px -2px 5px #a78bfa !important;
+}
+
+.action-download-btn:disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.35);
+}
+
+/* Progress Card + Centered Floating Warnings/Notifications */
+.action-section {
+  margin-top: 0 !important;
+}
+
+.progress-card {
+  display: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 8px 0 0 !important;
+  border-radius: 0 !important;
+}
+
+.progress-card.active {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#progress-stage,
+#progress-speed,
+#progress-eta {
+  display: none !important;
+}
+
+.progress-card .progress-bar-track {
+  position: relative !important;
+  flex: 1 !important;
+  height: 14px !important;
+  border-radius: 999px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: var(--neu-surface-inset) !important;
+  box-shadow:
+    inset 2px 2px 5px var(--neu-shadow-dark),
+    inset -1px -1px 4px var(--neu-shadow-light) !important;
+}
+
+.progress-card .progress-bar-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--neu-accent), var(--neu-accent-hi)) !important;
+}
+
+.progress-card .progress-percent {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.progress-cancel-btn {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: var(--neu-surface) !important;
+  color: var(--neu-muted) !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.progress-cancel-btn:hover {
+  color: #f87171 !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+.success-card,
+.error-banner {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 95 !important;
+  width: min(calc(100% - 36px), 340px) !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  background: #1b202c !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    10px 10px 22px var(--neu-shadow-dark),
+    -8px -8px 18px var(--neu-shadow-light) !important;
+}
+
+.error-banner.active {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  text-align: center;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.error-dismiss-btn {
+  width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--neu-surface);
+  color: var(--neu-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.error-dismiss-btn:hover {
+  color: #ffffff;
+  transform: none !important;
+}
+
+/* Global guard: zero animations and zero transitions anywhere; only instant subtle color changes on hover */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.glass-panel button,
+.glass-panel button:hover,
+.glass-panel button:active,
+.glass-panel button svg,
+.glass-panel button:hover svg,
+.glass-select-trigger,
+.glass-select-trigger:hover,
+.preview-play-btn,
+.preview-play-btn:hover,
+.preview-play-btn:active,
+.preview-container:hover .preview-play-btn {
+  transform: none !important;
+}
+
+.progress-bar-track {
+  background: var(--neu-surface-inset) !important;
+  box-shadow:
+    inset 2px 2px 5px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light) !important;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, var(--neu-accent), var(--neu-accent-hi)) !important;
+}
+
+.success-btn {
+  background: var(--neu-surface) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow:
+    4px 4px 8px var(--neu-shadow-dark),
+    -3px -3px 7px var(--neu-shadow-light) !important;
+}
+
+.success-btn.primary {
+  background: linear-gradient(145deg, var(--neu-accent-hi), var(--neu-accent)) !important;
+  color: #ffffff !important;
+}
+
+/* Settings Modal */
+.glass-modal {
+  background: var(--neu-surface) !important;
+  backdrop-filter: none !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  box-shadow:
+    16px 16px 32px #07080c,
+    -12px -12px 28px #242a3a !important;
+}
+
+.setting-input,
+.tool-status-badge,
+.updater-card {
+  background: var(--neu-surface-inset) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  box-shadow:
+    inset 4px 4px 8px var(--neu-shadow-dark),
+    inset -3px -3px 7px var(--neu-shadow-light) !important;
+}
+
+.updater-btn {
+  background: linear-gradient(145deg, var(--neu-accent-hi), var(--neu-accent)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    4px 4px 9px var(--neu-shadow-dark),
+    -2px -2px 6px rgba(139, 92, 246, 0.2) !important;
+}

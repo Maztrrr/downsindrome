@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="9.0" ExtensionBundleId="com.downsindrome.extension" ExtensionBundleVersion="1.0.0"
+  ExtensionBundleName="DownSindrome" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ExtensionList>
+    <Extension Id="com.downsindrome.extension" Version="1.0.0" />
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <!-- Supports After Effects 2020 through 2026+ -->
+      <Host Name="AEFT" Version="[17.0,29.9]" />
+    </HostList>
+    <LocaleList>
+      <Locale Code="All" />
+    </LocaleList>
+    <RequiredRuntimeList>
+      <RequiredRuntime Name="CSXS" Version="9.0" />
+    </RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="com.downsindrome.extension">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./jsx/hostscript.jsx</ScriptPath>
+          <CEFCommandLine>
+            <Parameter>--enable-nodejs</Parameter>
+            <Parameter>--mixed-context</Parameter>
+            <Parameter>--allow-file-access</Parameter>
+            <Parameter>--allow-file-access-from-files</Parameter>
+          </CEFCommandLine>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>DownSindrome</Menu>
+          <Icons>
+            <Icon Type="Normal">./css/assets/brand.png</Icon>
+            <Icon Type="RollOver">./css/assets/brand.png</Icon>
+            <Icon Type="DarkNormal">./css/assets/brand.png</Icon>
+            <Icon Type="DarkRollOver">./css/assets/brand.png</Icon>
+          </Icons>
+          <Geometry>
+            <Size>
+              <Height>620</Height>
+              <Width>400</Width>
+            </Size>
+            <MinSize>
+              <Height>380</Height>
+              <Width>280</Width>
+            </MinSize>
+            <MaxSize>
+              <Height>1400</Height>
+              <Width>900</Width>
+            </MaxSize>
+          </Geometry>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>
