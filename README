@@ -1,0 +1,95 @@
+# DownSindrome
+
+**Download. Preview. Process. Import.**
+
+DownSindrome is an Adobe After Effects extension that brings online media downloading and processing directly into your editing workflow.
+
+Powered by `yt-dlp` and `FFmpeg`, it provides a streamlined interface for downloading media from supported platforms, selecting quality, monitoring progress, processing files, and importing them into After Effects.
+
+The goal is simple: reduce the friction between finding media online and getting it ready for editing, while avoiding unnecessary processing and resource usage.
+
+## Features
+
+- **Media Downloads** — Download videos and audio from supported platforms, including YouTube and Instagram.
+- **Quality Selection** — Choose your preferred download quality and format.
+- **Live Progress** — Monitor downloads and processing tasks.
+- **Smart Media Processing** — Use FFmpeg to remux compatible files without re-encoding whenever possible.
+- **Adaptive Transcoding** — Transcode only when necessary for compatibility.
+- **After Effects Integration** — Import downloaded media directly into your project.
+- **Automatic yt-dlp Updates** — Check for newer releases and update the bundled executable.
+- **Settings** — Configure extension behavior and preferences.
+- **Debug Console** — Access diagnostic information for troubleshooting.
+
+## Performance and Resource Usage
+
+DownSindrome is designed to minimize unnecessary resource consumption, particularly when running alongside After Effects.
+
+Its processing pipeline prioritizes remuxing over transcoding whenever possible.
+
+| Processing Stage | Estimated RAM Usage | Resource Impact |
+|---|---:|---|
+| CEP Extension UI | 80–150 MB | Low |
+| yt-dlp Download | 30–60 MB | Low |
+| FFmpeg Remux | 15–30 MB | Very Low |
+| 1080p Transcoding | 250–600 MB | Moderate–High |
+| 4K Transcoding | 800 MB–1.2 GB | High |
+
+*These figures are approximate estimates, not guaranteed benchmarks. Actual usage depends on the media codec, resolution, system configuration, and concurrent applications.*
+
+### Processing Strategy
+
+- Prefer stream copying (`-c copy`) when the source media is already compatible.
+- Avoid unnecessary re-encoding to preserve source quality and reduce processing time.
+- Use H.264 transcoding when compatibility requires it.
+- Limit processing concurrency to avoid excessive resource usage.
+- Use temporary files for intermediate processing and clean them up safely.
+
+## System Requirements
+
+### Minimum Specifications
+
+| Component | Requirement |
+|---|---|
+| Operating System | Windows 10 / 11 (64-bit) |
+| CPU | Quad-core processor |
+| RAM | 8 GB |
+| Storage | Approximately 350 MB for extension and bundled tools, plus media storage |
+| After Effects | AE 2020–2026+ |
+
+8 GB systems should handle typical 720p and 1080p downloads and compatible remuxing workflows. However, 4K transcoding while After Effects is open can put significant pressure on available memory.
+
+### Recommended Specifications
+
+| Component | Recommendation |
+|---|---|
+| CPU | 6+ cores (Intel Core i5/i7 or AMD Ryzen 5/7) |
+| RAM | 16 GB or more |
+| Storage | SSD |
+| After Effects | Compatible supported version |
+
+These specifications provide more headroom for After Effects, media processing, and RAM preview caching.
+
+## Installation
+
+Download the latest Windows installer from the [Releases](../../releases) section.
+
+Run the installer and follow the setup instructions. Once installed, open After Effects and launch DownSindrome from the Extensions menu.
+
+The standalone installer is intended to handle the extension files and required dependencies without requiring manual command-line setup.
+
+## Dependencies
+
+DownSindrome uses:
+
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Media downloading.
+- [FFmpeg](https://ffmpeg.org/) — Media processing, remuxing, and transcoding.
+
+These are third-party projects and remain subject to their respective licenses.
+
+## Project Status
+
+DownSindrome is under development. Features, compatibility, performance, and installation requirements may change between releases.
+
+## License
+
+See the repository's license file for licensing information. Third-party dependencies retain their own licenses.
