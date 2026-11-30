@@ -43,7 +43,7 @@ Powered by **yt-dlp** and **FFmpeg**, it provides a streamlined interface for do
 The goal is simple: reduce the friction between finding media online and getting it ready for editing, while avoiding unnecessary processing and resource usage.
 
 <p align="center">
-  <img src="docs/media/interface-preview.png" alt="DownSindrome interface preview" width="94%">
+  <img src="docs/media/interface-preview.png" alt="DownSindrome interface preview" width="50%">
 </p>
 
 <p align="center">
