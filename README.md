@@ -60,7 +60,7 @@ See DownSindrome in action. This looping preview demonstrates the plugin's inter
   <sub>DownSindrome — plugin workflow preview</sub>
 </p>
 
-## Full video demonstration
+<!-- ## Full video demonstration
 
 <!--
   VIDEO PLACEHOLDER:
@@ -69,10 +69,10 @@ See DownSindrome in action. This looping preview demonstrates the plugin's inter
   3. Replace the placeholder below with that URL.
   GitHub can render supported uploaded video attachments inline.
 -->
-
+<!--
 <p align="center">
   <!-- Replace VIDEO_ATTACHMENT_URL with your GitHub video attachment URL. -->
-  <a href="VIDEO_ATTACHMENT_URL">
+  <!-- <a href="VIDEO_ATTACHMENT_URL">
     <strong>▶ Watch the full DownSindrome demonstration</strong>
   </a>
 </p>
