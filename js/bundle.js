@@ -42,7 +42,8 @@
   const DEFAULT_SETTINGS = {
     downloadDirectory: 'C:/Users/User/Videos/DownSindrome',
     autoImportToAE: true,
-    showNotifications: true
+    showNotifications: true,
+    hardwareAcceleration: true
   };
 
   const Settings = {
@@ -149,7 +150,7 @@
             });
             if (dataUri) thumbnail = dataUri;
           }
-        } catch (_) {}
+        } catch (_) { }
       }
 
       return {
@@ -194,7 +195,7 @@
             let out = '';
             let err = '';
             const timer = setTimeout(() => {
-              try { child.kill(); } catch (_) {}
+              try { child.kill(); } catch (_) { }
               reject(new Error('Instagram metadata lookup timed out'));
             }, 25000);
             child.stdout.on('data', (d) => { out += d.toString('utf8'); });
@@ -247,7 +248,7 @@
                 });
                 if (dataUri) thumbnail = dataUri;
               }
-            } catch (_) {}
+            } catch (_) { }
           }
         } catch (err) {
           Debug.log('INSTAGRAM META', err.message, 'stderr');
@@ -455,7 +456,7 @@
               this.log('FFMPEG', `FFmpeg version: ${bData.ffmpegVersion}`, 'stdout');
               return;
             }
-          } catch (e) {}
+          } catch (e) { }
 
           const bins = getBinaries(node);
           if (bins) {
@@ -597,7 +598,7 @@
                 this.log('EXIT', `Exited with code ${data.exitCode}`, data.exitCode === 0 ? 'stdout' : 'stderr');
                 return;
               }
-            } catch (e) {}
+            } catch (e) { }
 
             try {
               const evaluated = eval(trimmed);
@@ -612,6 +613,53 @@
   };
 
   // --- 6. Real Node.js Process Execution & After Effects Bridge ---
+  let cachedGpuProfile = null;
+  let gpuProbePromise = null;
+
+  function testFfmpegEncoder(cp, ffmpegPath, encoder) {
+    return new Promise((resolve) => {
+      let child;
+      try {
+        child = cp.spawn(
+          ffmpegPath,
+          ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=256x256:d=0.1', '-frames:v', '1', '-c:v', encoder, '-f', 'null', '-'],
+          { windowsHide: true, shell: false }
+        );
+      } catch (_) {
+        return resolve(false);
+      }
+      const timer = setTimeout(() => {
+        try { child.kill(); } catch (_) { }
+        resolve(false);
+      }, 5000);
+      child.on('error', () => { clearTimeout(timer); resolve(false); });
+      child.on('close', (code) => { clearTimeout(timer); resolve(code === 0); });
+    });
+  }
+
+  function detectGpuAcceleration(node, bins) {
+    if (cachedGpuProfile) return Promise.resolve(cachedGpuProfile);
+    if (gpuProbePromise) return gpuProbePromise;
+    if (!node || !bins || !node.fs.existsSync(bins.ffmpegPath)) {
+      return Promise.resolve({ vendor: 'cpu', encoder: 'libx264', label: 'CPU Only (FFmpeg missing)' });
+    }
+
+    gpuProbePromise = (async () => {
+      if (await testFfmpegEncoder(node.cp, bins.ffmpegPath, 'h264_nvenc')) {
+        cachedGpuProfile = { vendor: 'nvidia', encoder: 'h264_nvenc', label: 'NVIDIA NVENC' };
+        return cachedGpuProfile;
+      }
+      if (await testFfmpegEncoder(node.cp, bins.ffmpegPath, 'h264_amf')) {
+        cachedGpuProfile = { vendor: 'amd', encoder: 'h264_amf', label: 'AMD AMF' };
+        return cachedGpuProfile;
+      }
+      cachedGpuProfile = { vendor: 'cpu', encoder: 'libx264', label: 'CPU Only (No NVENC/AMF)' };
+      return cachedGpuProfile;
+    })();
+
+    return gpuProbePromise;
+  }
+
   function getNodeContext() {
     try {
       var req = null;
@@ -649,7 +697,7 @@
         const cs = new window.CSInterface();
         extPath = cs.getSystemPath(window.SystemPath.EXTENSION);
       }
-    } catch (e) {}
+    } catch (e) { }
 
     const searchDirs = [
       extPath ? path.join(extPath, 'bin') : null,
@@ -831,7 +879,7 @@
           const nonIntermediate = files.filter(f => !/\.f\d+\./i.test(f));
           if (nonIntermediate.length > 0) return path.join(downloadDir, nonIntermediate[0]);
           if (files.length > 0) return path.join(downloadDir, files[0]);
-        } catch (e) {}
+        } catch (e) { }
         return null;
       };
 
@@ -918,7 +966,7 @@
         const ok = await runFFmpeg(['-y', '-i', rawAudioFile, '-vn', '-c:a', 'libmp3lame', '-b:a', '320k', finalMp3], 'FFMPEG MP3');
 
         if (ok && fs.existsSync(finalMp3)) {
-          try { if (rawAudioFile !== finalMp3) fs.unlinkSync(rawAudioFile); } catch (e) {}
+          try { if (rawAudioFile !== finalMp3) fs.unlinkSync(rawAudioFile); } catch (e) { }
           Debug.log('FFMPEG', `MP3 ready: ${finalMp3}`, 'stdout');
           updateState({ progress: { stage: '2/3: Audio conversion complete!', percent: 90, speed: 'Finalizing', eta: '00:00' } });
 
@@ -945,14 +993,14 @@
 
       // ---- MP4 MODE: single yt-dlp call (merges bestvideo + bestaudio natively) + FFmpeg H.264 encode ----
       let heightCap = '2160';
-      if (quality.includes('2160') || quality.includes('4K'))        heightCap = '2160';
-      else if (quality.includes('1440') || quality.includes('2K'))   heightCap = '1440';
-      else if (quality.includes('1080'))                             heightCap = '1080';
-      else if (quality.includes('720'))                              heightCap = '720';
-      else if (quality.includes('480'))                              heightCap = '480';
-      else if (quality.includes('360'))                              heightCap = '360';
-      else if (quality.includes('240'))                              heightCap = '240';
-      else if (quality.includes('144'))                              heightCap = '144';
+      if (quality.includes('2160') || quality.includes('4K')) heightCap = '2160';
+      else if (quality.includes('1440') || quality.includes('2K')) heightCap = '1440';
+      else if (quality.includes('1080')) heightCap = '1080';
+      else if (quality.includes('720')) heightCap = '720';
+      else if (quality.includes('480')) heightCap = '480';
+      else if (quality.includes('360')) heightCap = '360';
+      else if (quality.includes('240')) heightCap = '240';
+      else if (quality.includes('144')) heightCap = '144';
 
       // --- STAGE 1: Download video + audio together in ONE call ---
       updateState({ status: 'downloading', progress: { stage: '1/3: Downloading video + audio...', percent: 5, speed: 'Connecting...', eta: '--:--' } });
@@ -992,22 +1040,43 @@
       const finalFile = uniqueFilePath(downloadDir, safeTitle, 'mp4');
       const codecs = probeCodecs(rawFile);
       const canRemux = codecs && codecs.vcodec === 'h264' && (!codecs.acodec || codecs.acodec === 'aac' || codecs.acodec === 'mp3');
-      const ffArgs = canRemux
-        ? ['-y', '-i', rawFile, '-c', 'copy', '-movflags', '+faststart', finalFile]
-        : [
-            '-y',
-            '-i', rawFile,
-            '-threads', '4',
-            '-c:v', 'libx264',
-            '-preset', 'veryfast',
-            '-crf', '18',
-            '-c:a', 'aac',
-            '-b:a', '256k',
-            '-pix_fmt', 'yuv420p',
-            '-movflags', '+faststart',
-            finalFile
-          ];
-      const ok = await runFFmpeg(ffArgs, canRemux ? 'FFMPEG REMUX' : 'FFMPEG ENCODE');
+      const cpuArgs = [
+        '-y',
+        '-i', rawFile,
+        '-threads', '4',
+        '-c:v', 'libx264',
+        '-preset', 'veryfast',
+        '-crf', '18',
+        '-c:a', 'aac',
+        '-b:a', '256k',
+        '-pix_fmt', 'yuv420p',
+        '-movflags', '+faststart',
+        finalFile
+      ];
+
+      let ok = false;
+      if (canRemux) {
+        ok = await runFFmpeg(['-y', '-i', rawFile, '-c', 'copy', '-movflags', '+faststart', finalFile], 'FFMPEG REMUX');
+      } else {
+        const gpu = settings.hardwareAcceleration ? await detectGpuAcceleration(node, bins) : { vendor: 'cpu', encoder: 'libx264', label: 'CPU Only' };
+        if (gpu.vendor === 'nvidia') {
+          const nvArgs = ['-y', '-hwaccel', 'auto', '-i', rawFile, '-c:v', 'h264_nvenc', '-preset', 'p4', '-cq', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', finalFile];
+          ok = await runFFmpeg(nvArgs, 'FFMPEG NVENC');
+          if (!ok && !isCancelled) {
+            Debug.log('FFMPEG FALLBACK', 'NVIDIA NVENC failed; falling back to CPU libx264.', 'info');
+            ok = await runFFmpeg(cpuArgs, 'FFMPEG ENCODE');
+          }
+        } else if (gpu.vendor === 'amd') {
+          const amfArgs = ['-y', '-hwaccel', 'auto', '-i', rawFile, '-c:v', 'h264_amf', '-quality', 'balanced', '-rc', 'cqp', '-qp_i', '19', '-qp_p', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', finalFile];
+          ok = await runFFmpeg(amfArgs, 'FFMPEG AMF');
+          if (!ok && !isCancelled) {
+            Debug.log('FFMPEG FALLBACK', 'AMD AMF failed; falling back to CPU libx264.', 'info');
+            ok = await runFFmpeg(cpuArgs, 'FFMPEG ENCODE');
+          }
+        } else {
+          ok = await runFFmpeg(cpuArgs, 'FFMPEG ENCODE');
+        }
+      }
 
       if (!ok || !fs.existsSync(finalFile)) {
         updateState({ status: 'error', errorMessage: 'MP4 conversion failed — see debug console for FFmpeg output.' });
@@ -1021,7 +1090,7 @@
           const fullP = path.join(downloadDir, rf);
           if (fullP !== finalFile) fs.unlinkSync(fullP);
         }
-      } catch (e) {}
+      } catch (e) { }
 
       Debug.log('FFMPEG', `Final MP4 ready: ${finalFile}`, 'stdout');
       updateState({ progress: { stage: '2/3: Conversion complete!', percent: 92, speed: 'Finalizing', eta: '00:00' } });
@@ -1122,6 +1191,8 @@
     const settingDownloadDir = document.getElementById('setting-download-dir');
     const settingAutoImport = document.getElementById('setting-auto-import');
     const settingNotifications = document.getElementById('setting-notifications');
+    const settingHwAccel = document.getElementById('setting-hw-accel');
+    const settingHwGpuLabel = document.getElementById('setting-hw-gpu-label');
 
     // Populate Quality Dropdown
     function renderQualityMenu(options) {
@@ -1146,6 +1217,26 @@
     if (settingDownloadDir) settingDownloadDir.value = initialSettings.downloadDirectory;
     if (settingAutoImport) settingAutoImport.checked = initialSettings.autoImportToAE;
     if (settingNotifications) settingNotifications.checked = initialSettings.showNotifications;
+    if (settingHwAccel) settingHwAccel.checked = initialSettings.hardwareAcceleration !== false;
+
+    function refreshGpuStatusLabel() {
+      if (!settingHwGpuLabel) return;
+      const node = getNodeContext();
+      const bins = getBinaries(node);
+      if (!node || !bins) {
+        settingHwGpuLabel.textContent = 'Detected: CPU Only';
+        return;
+      }
+      detectGpuAcceleration(node, bins).then((gpu) => {
+        if (settingHwGpuLabel) settingHwGpuLabel.textContent = 'Detected: ' + gpu.label;
+      });
+    }
+
+    if (settingHwAccel) {
+      settingHwAccel.addEventListener('change', (e) => {
+        Settings.save({ hardwareAcceleration: e.target.checked });
+      });
+    }
 
     // Platform click listeners
     platformYoutube.addEventListener('click', () => {
@@ -1183,7 +1274,17 @@
     function getUpdaterContext() {
       const node = getNodeContext();
       const bins = getBinaries(node);
-      const updater = typeof window !== 'undefined' && window.DS_Updater ? window.DS_Updater : null;
+      let updater = typeof window !== 'undefined' && window.DS_Updater ? window.DS_Updater : null;
+      if (!updater && node) {
+        try {
+          const req = (typeof window !== 'undefined' && typeof window.require === 'function')
+            ? window.require
+            : (typeof window !== 'undefined' && window.cep_node && typeof window.cep_node.require === 'function')
+              ? window.cep_node.require
+              : (typeof require === 'function' ? require : null);
+          if (req) updater = req(node.path.resolve(bins ? bins.binDir : '.', '..', 'js', 'updater.js'));
+        } catch (_) { }
+      }
       const cachePath = node ? node.path.join(node.os.homedir(), 'AppData', 'Roaming', 'DownSindrome', 'updater-cache.json') : null;
       return { node, bins, updater, cachePath };
     }
@@ -1274,7 +1375,7 @@
       }).catch((err) => {
         setUpdaterStatus('Update failed: ' + err.message, 'error');
         Debug.log('UPDATER', err.message, 'error');
-      }).finally(() => {
+      }).then(() => {
         if (ytUpdateBtn) ytUpdateBtn.disabled = false;
         refreshYtVersionDisplay();
       });
@@ -1298,13 +1399,14 @@
         if (res && res.status === 'updated') {
           Debug.log('UPDATER', `Auto-updated yt-dlp to v${res.installedVersion}`, 'stdout');
         }
-      }).catch(() => {});
+      }).catch(() => { });
     }, 2000);
 
     // Settings Modal
     settingsBtn.addEventListener('click', () => {
       setUpdaterStatus('', '');
       refreshYtVersionDisplay();
+      refreshGpuStatusLabel();
       updateState({ isSettingsOpen: true });
     });
     settingsModalCloseBtn.addEventListener('click', () => {
@@ -1397,13 +1499,13 @@
       if (activeProcess) {
         const proc = activeProcess;
         activeProcess = null;
-        try { proc.kill(); } catch (_) {}
+        try { proc.kill(); } catch (_) { }
         const node = getNodeContext();
         if (node && process.platform === 'win32' && proc.pid) {
           try {
             const taskkill = node.path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'taskkill.exe');
             node.cp.spawn(taskkill, ['/PID', String(proc.pid), '/T', '/F'], { shell: false, windowsHide: true, stdio: 'ignore' });
-          } catch (_) {}
+          } catch (_) { }
         }
       }
       updateState({
@@ -1473,7 +1575,7 @@
         if (previewVideo.contentWindow) {
           previewVideo.contentWindow.postMessage({ target: 'ds-yt-host', action: 'destroy' }, '*');
         }
-      } catch (_) {}
+      } catch (_) { }
       previewVideo.src = 'about:blank';
       previewVideo.style.display = 'none';
       if (previewPlayBtn) previewPlayBtn.style.display = 'flex';

@@ -1,12 +1,18 @@
 'use strict';
 
-var https = require('https');
-var http = require('http');
-var fs = require('fs');
-var path = require('path');
-var cp = require('child_process');
-var crypto = require('crypto');
-var os = require('os');
+var _req = (typeof window !== 'undefined' && typeof window.require === 'function')
+  ? window.require
+  : (typeof window !== 'undefined' && window.cep_node && typeof window.cep_node.require === 'function')
+    ? window.cep_node.require
+    : (typeof require === 'function' ? require : null);
+
+var https = _req ? _req('https') : null;
+var http = _req ? _req('http') : null;
+var fs = _req ? _req('fs') : null;
+var path = _req ? _req('path') : null;
+var cp = _req ? _req('child_process') : null;
+var crypto = _req ? _req('crypto') : null;
+var os = _req ? _req('os') : null;
 
 var GITHUB_API_URL = 'https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest';
 var USER_AGENT = 'DownSindrome-Updater/1.0';
@@ -35,7 +41,7 @@ function saveCache(cachePath, data) {
   try {
     mkdirpSync(path.dirname(cachePath));
     fs.writeFileSync(cachePath, JSON.stringify(data, null, 2), 'utf8');
-  } catch (_) {}
+  } catch (_) { }
 }
 
 /**
@@ -235,7 +241,7 @@ function downloadFile(url, destPath, onProgress) {
               totalBytes: totalBytes,
               percent: pct
             });
-          } catch (_) {}
+          } catch (_) { }
         }
       });
 
@@ -249,7 +255,7 @@ function downloadFile(url, destPath, onProgress) {
 
       function cleanupAndReject(err) {
         fileStream.destroy();
-        try { fs.unlinkSync(destPath); } catch (_) {}
+        try { fs.unlinkSync(destPath); } catch (_) { }
         reject(err);
       }
 
@@ -343,7 +349,7 @@ function replaceBinary(sourceTempPath, targetPath) {
     if (hasTarget && fs.existsSync(backupPath)) {
       try {
         fs.renameSync(backupPath, targetPath);
-      } catch (_) {}
+      } catch (_) { }
     }
     throw new Error('Could not place new binary in destination: ' + replaceErr.message);
   }
@@ -360,7 +366,7 @@ function replaceBinary(sourceTempPath, targetPath) {
   // Clean up any stale .old files in the target directory
   try {
     cleanStaleBackups(targetDir, path.basename(targetPath));
-  } catch (_) {}
+  } catch (_) { }
 
   return true;
 }
@@ -375,7 +381,7 @@ function cleanStaleBackups(dir, baseName) {
     if (entries[i].indexOf(prefix) === 0) {
       try {
         fs.unlinkSync(path.join(dir, entries[i]));
-      } catch (_) {}
+      } catch (_) { }
     }
   }
 }
@@ -406,7 +412,7 @@ function checkAndUpdate(opts) {
   var ytPath = opts.ytPath;
   var isBusy = typeof opts.isBusy === 'function' ? opts.isBusy : function () { return false; };
   var silent = !!opts.silent;
-  var onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : function () {};
+  var onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : function () { };
 
   var doFetchRelease = opts.fetchRelease || fetchLatestRelease;
   var doDownload = opts.downloadFile || downloadFile;
@@ -455,7 +461,7 @@ function checkAndUpdate(opts) {
   function report(stage, percent, message) {
     try {
       onProgress({ stage: stage, percent: percent, message: message });
-    } catch (_) {}
+    } catch (_) { }
   }
 
   report('checking', null, 'Checking for updates…');
@@ -514,7 +520,7 @@ function checkAndUpdate(opts) {
       }).then(function (verifyResult) {
         // Double check busy before replacing binary
         if (isBusy()) {
-          try { fs.unlinkSync(tempDownloadPath); } catch (_) {}
+          try { fs.unlinkSync(tempDownloadPath); } catch (_) { }
           return {
             status: 'busy',
             installedVersion: localVersion,
@@ -540,7 +546,7 @@ function checkAndUpdate(opts) {
     .catch(function (err) {
       // Clean up temporary download file if it exists
       if (tempDownloadPath && fs.existsSync(tempDownloadPath)) {
-        try { fs.unlinkSync(tempDownloadPath); } catch (_) {}
+        try { fs.unlinkSync(tempDownloadPath); } catch (_) { }
       }
 
       if (silent) {
@@ -556,8 +562,12 @@ function checkAndUpdate(opts) {
 
       throw err;
     })
-    .finally(function () {
+    .then(function (res) {
       updaterState.isUpdating = false;
+      return res;
+    }, function (err) {
+      updaterState.isUpdating = false;
+      throw err;
     });
 }
 

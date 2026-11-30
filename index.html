@@ -1,38 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>DownSindrome — After Effects Extension</title>
-  
+
   <!-- Modern Clean Rounded Typefaces -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Extension Stylesheets -->
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/neumorphism.css">
+
 <body>
 
   <!-- Main Panel Container -->
   <main class="panel-container">
     <div class="glass-panel" id="main-panel">
-      
+
       <!-- Panel Header -->
       <header class="panel-header">
         <div class="brand-wrapper">
           <img src="css/assets/brand.png" alt="DownSindrome" class="brand-title-logo">
         </div>
-        
+
         <!-- Settings Gear Button -->
         <button type="button" class="glass-icon-btn" id="settings-btn" aria-label="Extension Settings" title="Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
           </svg>
         </button>
       </header>
@@ -41,24 +48,19 @@
       <section class="input-bar-container" aria-label="Media URL input">
         <div class="glass-input-wrapper">
           <div class="input-icon-link" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
             </svg>
           </div>
-          
-          <input 
-            type="url" 
-            class="glass-input-field" 
-            id="url-input" 
-            placeholder="Paste link here" 
-            autocomplete="off" 
-            spellcheck="false"
-            aria-label="Paste link here"
-          >
-          
+
+          <input type="url" class="glass-input-field" id="url-input" placeholder="Paste link here" autocomplete="off"
+            spellcheck="false" aria-label="Paste link here">
+
           <button type="button" class="input-submit-btn" id="submit-btn" aria-label="Analyze URL" title="Analyze link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -70,15 +72,12 @@
       <section class="preview-container" id="preview-container" aria-label="Media Preview Frame">
         <!-- Cosmic Aurora Flare Background -->
         <div class="preview-aurora" aria-hidden="true"></div>
-        
+
         <!-- Thumbnail image (shown when analyzed) -->
         <img class="preview-media-image" id="preview-image" alt="Video preview thumbnail">
-        
+
         <!-- Live Video Element / Official YouTube IFrame Player -->
-        <iframe
-          class="preview-video-element"
-          id="youtube-player"
-          title="YouTube Video Player"
+        <iframe class="preview-video-element" id="youtube-player" title="YouTube Video Player"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen>
@@ -87,7 +86,7 @@
         <!-- Center Circular Play Button matching Mockup -->
         <div class="preview-play-btn" id="preview-play-btn" aria-label="Play preview video">
           <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z"/>
+            <path d="M8 5v14l11-7z" />
           </svg>
         </div>
 
@@ -106,10 +105,12 @@
         <!-- Left: Quality & Format Pill -->
         <div class="controls-left">
           <div class="glass-select-container" id="quality-container">
-            <button type="button" class="glass-select-trigger" id="quality-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <button type="button" class="glass-select-trigger" id="quality-trigger" aria-haspopup="listbox"
+              aria-expanded="false">
               <span class="glass-select-label" id="quality-label">MP4</span>
               <span class="glass-select-arrow" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </span>
@@ -117,7 +118,8 @@
             <div class="glass-dropdown-menu" id="quality-menu" role="listbox"></div>
           </div>
           <div class="glass-segmented-toggle" role="radiogroup" aria-label="Output format selection">
-            <button type="button" class="segment-btn active" id="format-mp4-btn" role="radio" aria-checked="true">MP4</button>
+            <button type="button" class="segment-btn active" id="format-mp4-btn" role="radio"
+              aria-checked="true">MP4</button>
             <button type="button" class="segment-btn" id="format-mp3-btn" role="radio" aria-checked="false">MP3</button>
           </div>
         </div>
@@ -126,32 +128,38 @@
 
         <!-- Center: Platform Icons (YouTube & Instagram) -->
         <div class="platform-pill" role="group" aria-label="Platform selection">
-          <button type="button" class="platform-card platform-youtube active" id="platform-youtube" aria-pressed="true" title="YouTube">
+          <button type="button" class="platform-card platform-youtube active" id="platform-youtube" aria-pressed="true"
+            title="YouTube">
             <svg class="yt-icon-svg" viewBox="0 0 28 20" fill="none">
-              <rect width="28" height="20" rx="5" fill="#FF0000"/>
-              <path d="M11.5 6L18.5 10L11.5 14V6Z" fill="white"/>
+              <rect width="28" height="20" rx="5" fill="#FF0000" />
+              <path d="M11.5 6L18.5 10L11.5 14V6Z" fill="white" />
             </svg>
           </button>
-          <button type="button" class="platform-card platform-instagram" id="platform-instagram" aria-pressed="false" title="Instagram">
+          <button type="button" class="platform-card platform-instagram" id="platform-instagram" aria-pressed="false"
+            title="Instagram">
             <svg class="ig-icon-svg" viewBox="0 0 24 24" fill="none">
               <defs>
                 <linearGradient id="ig-grad" x1="2" y1="21" x2="21" y2="2" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FFD600"/>
-                  <stop offset="25%" stop-color="#FF7A00"/>
-                  <stop offset="50%" stop-color="#FF0069"/>
-                  <stop offset="75%" stop-color="#D300C5"/>
-                  <stop offset="100%" stop-color="#7638FA"/>
+                  <stop offset="0%" stop-color="#FFD600" />
+                  <stop offset="25%" stop-color="#FF7A00" />
+                  <stop offset="50%" stop-color="#FF0069" />
+                  <stop offset="75%" stop-color="#D300C5" />
+                  <stop offset="100%" stop-color="#7638FA" />
                 </linearGradient>
               </defs>
-              <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad)"/>
-              <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15.2C10.23 15.2 8.8 13.77 8.8 12C8.8 10.23 10.23 8.8 12 8.8C13.77 8.8 15.2 10.23 15.2 12C15.2 13.77 13.77 15.2 12 15.2ZM17.2 7.8C17.2 8.35 16.75 8.8 16.2 8.8C15.65 8.8 15.2 8.35 15.2 7.8C15.2 7.25 15.65 6.8 16.2 6.8C16.75 6.8 17.2 7.25 17.2 7.8Z" fill="white"/>
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad)" />
+              <path
+                d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15.2C10.23 15.2 8.8 13.77 8.8 12C8.8 10.23 10.23 8.8 12 8.8C13.77 8.8 15.2 10.23 15.2 12C15.2 13.77 13.77 15.2 12 15.2ZM17.2 7.8C17.2 8.35 16.75 8.8 16.2 8.8C15.65 8.8 15.2 8.35 15.2 7.8C15.2 7.25 15.65 6.8 16.2 6.8C16.75 6.8 17.2 7.25 17.2 7.8Z"
+                fill="white" />
             </svg>
           </button>
         </div>
 
         <!-- Right: Purple Download & Import Button -->
-        <button type="button" class="action-download-btn" id="download-btn" title="Download & Import" aria-label="Download and Import">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="action-download-btn" id="download-btn" title="Download & Import"
+          aria-label="Download and Import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -168,7 +176,8 @@
             <div class="progress-bar-fill" id="progress-bar-fill"></div>
             <span class="progress-percent" id="progress-percent">0%</span>
           </div>
-          <button type="button" class="progress-cancel-btn" id="progress-cancel-btn" aria-label="Cancel download" title="Cancel">✕</button>
+          <button type="button" class="progress-cancel-btn" id="progress-cancel-btn" aria-label="Cancel download"
+            title="Cancel">✕</button>
           <span class="progress-stage" id="progress-stage" hidden></span>
           <span id="progress-speed" hidden></span>
           <span id="progress-eta" hidden></span>
@@ -183,8 +192,10 @@
         <div class="error-banner" id="error-banner">
           <span id="error-message">Unsupported URL or network error.</span>
           <div class="error-actions">
-            <button type="button" class="success-btn" id="error-retry-btn" style="padding: 4px 10px; flex: initial;">Retry</button>
-            <button type="button" class="error-dismiss-btn" id="error-dismiss-btn" aria-label="Dismiss warning">✕</button>
+            <button type="button" class="success-btn" id="error-retry-btn"
+              style="padding: 4px 10px; flex: initial;">Retry</button>
+            <button type="button" class="error-dismiss-btn" id="error-dismiss-btn"
+              aria-label="Dismiss warning">✕</button>
           </div>
         </div>
       </section>
@@ -197,7 +208,8 @@
     <div class="glass-modal" role="dialog" aria-labelledby="settings-title">
       <div class="modal-header">
         <h2 class="modal-title" id="settings-title">Settings</h2>
-        <button type="button" class="modal-close-btn" id="settings-modal-close-btn" aria-label="Close settings">✕</button>
+        <button type="button" class="modal-close-btn" id="settings-modal-close-btn"
+          aria-label="Close settings">✕</button>
       </div>
 
       <div class="setting-group">
@@ -217,6 +229,18 @@
         <span class="setting-toggle-label">Show Completion Notifications</span>
         <label class="switch">
           <input type="checkbox" id="setting-notifications" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-toggle-row">
+        <div>
+          <span class="setting-toggle-label">Hardware Acceleration (GPU)</span>
+          <div id="setting-hw-gpu-label" style="font-size: 10.5px; color: #94a3b8; margin-top: 2px;">Detecting GPU…
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setting-hw-accel" checked>
           <span class="slider"></span>
         </label>
       </div>
@@ -248,13 +272,17 @@
           </div>
           <button type="button" class="updater-btn" id="yt-update-btn">Update Now</button>
         </div>
-        <button type="button" class="debug-btn" id="open-debug-console-btn" style="margin-top: 10px; width: 100%; padding: 8px; font-size: 11.5px; font-weight: 600; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.5); border-radius: 8px; color: #e2e8f0; cursor: pointer;">
+        <button type="button" class="debug-btn" id="open-debug-console-btn"
+          style="margin-top: 10px; width: 100%; padding: 8px; font-size: 11.5px; font-weight: 600; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.5); border-radius: 8px; color: #e2e8f0; cursor: pointer;">
           Open Live CMD Debug Console (Ctrl+Alt+F12)
         </button>
       </div>
 
-      <div class="setting-group" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: #94a3b8;">
-        <div>Creator: <a href="https://www.youtube.com/@maztrae" id="creator-link" target="_blank" rel="noopener noreferrer" style="color: #c4b5fd; text-decoration: underline; font-weight: 600;">@maztrae</a></div>
+      <div class="setting-group"
+        style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; color: #94a3b8;">
+        <div>Creator: <a href="https://www.youtube.com/@maztrae" id="creator-link" target="_blank"
+            rel="noopener noreferrer" style="color: #c4b5fd; text-decoration: underline; font-weight: 600;">@maztrae</a>
+        </div>
       </div>
     </div>
   </div>
@@ -283,7 +311,8 @@
     </div>
     <div class="debug-terminal-input-wrapper">
       <span class="debug-prompt">&gt;</span>
-      <input type="text" class="debug-input" id="debug-input" placeholder="Type command (e.g. env, bins, dl, state, eval)..." autocomplete="off" spellcheck="false">
+      <input type="text" class="debug-input" id="debug-input"
+        placeholder="Type command (e.g. env, bins, dl, state, eval)..." autocomplete="off" spellcheck="false">
       <button type="button" class="debug-run-btn" id="debug-run-btn">Run</button>
     </div>
   </div>
@@ -294,4 +323,5 @@
   <script src="js/youtube-player.js"></script>
   <script src="js/bundle.js"></script>
 </body>
+
 </html>
